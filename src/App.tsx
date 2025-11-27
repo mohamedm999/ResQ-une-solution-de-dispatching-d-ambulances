@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { store } from './store'
+import { AppRoutes } from './routes'
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -19,14 +20,7 @@ function App() {
         <Provider store={store}>
             <QueryClientProvider client={queryClient}>
                 <BrowserRouter>
-                    <div className="min-h-screen bg-background">
-                        <h1 className="text-4xl font-bold text-center p-8">
-                            ResQ - Ambulance Dispatching System
-                        </h1>
-                        <p className="text-center text-muted-foreground">
-                            Setting up foundation... 🚀
-                        </p>
-                    </div>
+                    <AppRoutes />
                     <Toaster position="top-right" richColors />
                 </BrowserRouter>
             </QueryClientProvider>
