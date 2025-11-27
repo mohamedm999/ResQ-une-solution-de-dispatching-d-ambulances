@@ -1,0 +1,58 @@
+# ResQ - Ambulance Dispatching Solution - Project Task Breakdown
+
+## Planning Phase
+- [x] Analyze Jira CSV file
+- [x] Create comprehensive project plan
+- [ ] Review and approve implementation plan with user
+
+## Phase 1: Technical Infrastructure & Configuration (EPIC-INFRA)
+- [ ] Initialize Vite + React + TypeScript project
+- [ ] Configure ESLint + Prettier
+- [ ] Configure Tailwind CSS + Shadcn/ui
+- [ ] Create Figma mockups
+- [ ] Configure Redux Toolkit
+- [ ] Configure TanStack Query
+- [ ] Configure JSON Server (mock API)
+- [ ] Create API service with Axios
+- [ ] Configure React Hook Form + Zod
+- [ ] Implement routing system
+- [ ] Create reusable UI components
+- [ ] Implement notification system
+
+## Phase 2: Interactive Mapping System (EPIC-CARTO)
+- [ ] Integrate React-Leaflet
+- [ ] Implement custom map markers
+- [ ] Visualize ambulances on map
+- [ ] Display incidents on map
+- [ ] Add map interactions (popups)
+- [ ] Implement map tools (zoom, filters, centering)
+
+## Phase 3: Incident Management (EPIC-INCIDENTS)
+- [ ] Implement incident creation form
+- [ ] Create incident with address and severity
+- [ ] Implement dispatch panel
+- [ ] Assign ambulance to incident
+- [ ] Track and update incident statuses
+- [ ] Implement critical incident notifications
+- [ ] Visualize incident history
+
+## Phase 4: Fleet Management (EPIC-FLEET)
+- [ ] Implement fleet table
+- [ ] List and manage fleet
+- [ ] Filter ambulances by status
+- [ ] Modify ambulance status manually
+- [ ] Add/remove vehicles from fleet
+
+## Phase 5: Dashboard & Analytics (EPIC-DASHBOARD)
+- [ ] Implement dashboard charts
+- [ ] Display real-time KPIs
+- [ ] Create performance charts
+- [ ] Implement recent activity feed
+
+## Phase 6: Quality & Optimization
+- [ ] Implement unit tests
+- [ ] Implement E2E tests
+- [ ] Optimize bundle performance
+- [ ] Implement WCAG accessibility
+- [ ] Create Dockerfile
+- [ ] Create comprehensive README

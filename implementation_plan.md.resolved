@@ -1,0 +1,594 @@
+# ResQ - Ambulance Dispatching Solution
+## Complete Implementation Plan (A to Z)
+
+Comprehensive plan for developing a real-time ambulance dispatching and fleet management system with interactive mapping, incident tracking, and analytics dashboard.
+
+---
+
+## 📋 Project Overview
+
+**ResQ** is a modern web application for emergency medical service (EMS) dispatch centers to:
+- **Track ambulance fleet** in real-time on an interactive map
+- **Manage emergency incidents** from creation to resolution
+- **Optimize dispatch decisions** with distance/ETA calculations
+- **Monitor performance** through KPIs and analytics dashboards
+
+### Tech Stack
+- **Frontend**: React 18 + TypeScript + Vite
+- **State Management**: Redux Toolkit + TanStack Query
+- **UI Framework**: Tailwind CSS + Shadcn/ui
+- **Mapping**: React-Leaflet (OpenStreetMap)
+- **Forms**: React Hook Form + Zod validation
+- **Mock API**: JSON Server
+- **Testing**: Vitest + Playwright/Cypress
+- **Deployment**: Docker + Nginx
+
+---
+
+## 🎯 User Review Required
+
+> [!IMPORTANT]
+> **Decision Required: Design Mockups**
+> The plan includes creating Figma mockups (8 story points). Should we:
+> 1. Create full Figma mockups before implementation
+> 2. Design directly in code with iterations
+> 3. Use provided existing designs (if available)
+
+> [!WARNING]
+> **Mock API Limitation**
+> JSON Server will be used for development. For production, you'll need:
+> - Real backend API (Node.js/Python/etc.)
+> - WebSocket server for real-time updates
+> - Database (PostgreSQL/MongoDB)
+
+> [!IMPORTANT]
+> **Real-time Updates**
+> The current plan uses polling. For true real-time functionality, consider:
+> - WebSocket integration (Socket.io)
+> - Server-Sent Events (SSE)
+> This will require additional backend development.
+
+---
+
+## 📐 Proposed Changes
+
+### Phase 1: Foundation & Infrastructure Setup
+*Estimated Duration: 5-7 days | Story Points: 40*
+
+---
+
+#### [NEW] Project Initialization
+
+**1.1 Project & Configuration Files**
+
+Create the base Vite + React + TypeScript project structure:
+
+```bash
+npm create vite@latest . -- --template react-ts
+```
+
+Then create configuration files:
+- **tsconfig.json** - TypeScript strict mode, path aliases (@/*), React JSX
+- **vite.config.ts** - Path resolution, environment variables, build optimization
+- **.eslintrc.json** - TypeScript + React rules, import ordering
+- **.prettierrc** - Code formatting (single quotes, 2 spaces, no semicolons)
+- **tailwind.config.js** - Custom theme, Shadcn/ui integration
+- **.dockerignore** & **Dockerfile** - Container configuration
+
+**1.2 Folder Structure**
+
+```
+src/
+├── components/
+│   ├── ui/              # Shadcn/ui components (Button, Input, Card, etc.)
+│   └── shared/          # Reusable components (StatusIndicator, Loader, etc.)
+├── features/
+│   ├── map/            # Map-related components
+│   ├── incidents/      # Incident management
+│   ├── fleet/          # Fleet management
+│   └── dashboard/      # Dashboard & analytics
+├── store/              # Redux slices
+├── hooks/              # Custom React hooks
+├── services/           # API services (Axios)
+├── utils/              # Helper functions
+├── types/              # TypeScript types & interfaces
+├── lib/                # Third-party lib configs
+└── App.tsx
+```
+
+**1.3 Dependencies Installation**
+
+Core dependencies:
+```json
+{
+  "@reduxjs/toolkit": "^2.0.0",
+  "@tanstack/react-query": "^5.0.0",
+  "react-router-dom": "^6.20.0",
+  "axios": "^1.6.0",
+  "react-hook-form": "^7.49.0",
+  "zod": "^3.22.0",
+  "leaflet": "^1.9.4",
+  "react-leaflet": "^4.2.1",
+  "recharts": "^2.10.0",
+  "sonner": "^1.2.0"
+}
+```
+
+Dev dependencies:
+```json
+{
+  "tailwindcss": "^3.4.0",
+  "autoprefixer": "^10.4.0",
+  "postcss": "^8.4.0",
+  "@types/leaflet": "^1.9.8",
+  "vitest": "^1.0.0",
+  "@testing-library/react": "^14.1.0",
+  "playwright": "^1.40.0",
+  "json-server": "^0.17.4"
+}
+```
+
+**1.4 State Management Setup**
+
+#### [NEW] [store/index.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/store/index.ts)
+Configure Redux store with slices for ambulances, incidents, and UI state.
+
+#### [NEW] [store/slices/ambulancesSlice.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/store/slices/ambulancesSlice.ts)
+Manage ambulance state (positions, statuses, equipment).
+
+#### [NEW] [store/slices/incidentsSlice.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/store/slices/incidentsSlice.ts)
+Manage incident state (creation, assignments, status updates).
+
+#### [NEW] [store/slices/uiSlice.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/store/slices/uiSlice.ts)
+Manage UI state (selected incident, dispatch panel visibility, filters).
+
+**1.5 API Layer**
+
+#### [NEW] [services/api.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/services/api.ts)
+Axios instance with base configuration, interceptors, error handling.
+
+#### [NEW] [services/ambulanceService.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/services/ambulanceService.ts)
+API methods: `getAmbulances()`, `updateAmbulanceStatus()`, `addAmbulance()`.
+
+#### [NEW] [services/incidentService.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/services/incidentService.ts)
+API methods: `createIncident()`, `assignAmbulance()`, `updateIncidentStatus()`.
+
+#### [NEW] [db.json](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/db.json)
+Mock database with realistic test data (10 ambulances, 15 incidents with various statuses).
+
+**1.6 Form Validation**
+
+#### [NEW] [lib/schemas.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/lib/schemas.ts)
+Zod schemas for:
+- `IncidentSchema` (address, patient name, severity, description)
+- `AmbulanceSchema` (registration, equipment, crew size)
+
+**1.7 Routing Setup**
+
+#### [MODIFY] [App.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/App.tsx)
+Configure React Router with routes:
+- `/` - Dashboard
+- `/map` - Interactive dispatch map
+- `/fleet` - Fleet management
+- `/incidents` - Incident history
+
+#### [NEW] [components/Layout.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/components/Layout.tsx)
+Main layout with sidebar navigation, active route highlighting.
+
+**1.8 UI Components Library**
+
+Install Shadcn/ui components:
+```bash
+npx shadcn-ui@latest init
+npx shadcn-ui@latest add button input select card dialog badge table
+```
+
+#### [NEW] Custom Shared Components
+- **[StatusIndicator.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/components/shared/StatusIndicator.tsx)** - Colored status dot
+- **[StatusBadge.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/components/shared/StatusBadge.tsx)** - Status badge with text
+- **[Loader.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/components/shared/Loader.tsx)** - Global spinner
+- **[EmptyState.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/components/shared/EmptyState.tsx)** - Empty list placeholder
+- **[ErrorBoundary.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/components/shared/ErrorBoundary.tsx)** - Error boundary wrapper
+
+**1.9 Notification System**
+
+#### [NEW] [lib/toast.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/lib/toast.tsx)
+Configure Sonner toast notifications for:
+- Incident created ✅
+- Ambulance assigned 🚑
+- Status updated 🔄
+- API errors ❌
+
+---
+
+### Phase 2: Interactive Mapping System (EPIC-CARTO)
+*Estimated Duration: 4-5 days | Story Points: 19*
+
+---
+
+#### Map Foundation
+
+**2.1 Leaflet Integration**
+
+#### [NEW] [features/map/MapView.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/map/MapView.tsx)
+Main map container with:
+- OpenStreetMap tiles
+- Default view centered on operational area
+- Zoom controls
+- Responsive sizing
+
+**2.2 Custom Markers**
+
+#### [NEW] [features/map/AmbulanceMarker.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/map/AmbulanceMarker.tsx)
+Ambulance marker with:
+- **SVG icon** - Custom ambulance icon
+- **Color coding** - Green (Available), Red (Occupied), Orange (Pause), Gray (Maintenance)
+- **Rotation** - Icon rotates based on direction
+- **Popup** - Shows ID, status, crew, equipment on click
+
+#### [NEW] [features/map/IncidentMarker.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/map/IncidentMarker.tsx)
+Incident marker with:
+- **Pulsing animation** - For critical incidents
+- **Color coding** - Red (Critical), Orange (Urgent), Blue (Normal)
+- **Popup** - Shows address, patient, severity, timestamp
+
+**2.3 Map Controls & Tools**
+
+#### [NEW] [features/map/MapControls.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/map/MapControls.tsx)
+Control panel with:
+- Zoom in/out buttons
+- Center on activity button
+- Filter toggles (ambulances by status, incidents by severity)
+- Reset view button
+
+**2.4 Performance Optimization**
+
+- Marker clustering for >50 markers (using react-leaflet-cluster)
+- Memoization of marker components
+- Debounced map movement handlers
+
+---
+
+### Phase 3: Incident Management (EPIC-INCIDENTS)
+*Estimated Duration: 6-7 days | Story Points: 29*
+
+---
+
+#### Incident Creation & Assignment
+
+**3.1 Incident Creation Form**
+
+#### [NEW] [features/incidents/IncidentForm.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/incidents/IncidentForm.tsx)
+Form with fields:
+- **Address** - Autocomplete using Nominatim API
+- **Patient Name** - Text input
+- **Severity** - Select (Critical, Urgent, Normal)
+- **Description** - Textarea
+- **Validation** - Zod schema
+- **Geocoding** - Automatic lat/lng from address
+
+#### [NEW] [utils/geocoding.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/utils/geocoding.ts)
+Geocoding utilities using Nominatim API for address → coordinates.
+
+**3.2 Dispatch Panel**
+
+#### [NEW] [features/incidents/DispatchPanel.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/incidents/DispatchPanel.tsx)
+Sliding panel showing:
+- **Incident details** - Full incident information
+- **Available ambulances** - List with distance & ETA
+- **Recommendation** - Auto-suggest closest available ambulance
+- **Assign button** - Confirm assignment
+
+#### [NEW] [utils/distance.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/utils/distance.ts)
+Haversine distance calculation and ETA estimation (assuming 60 km/h average).
+
+**3.3 Status Management**
+
+#### [NEW] [features/incidents/IncidentStatusUpdate.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/incidents/IncidentStatusUpdate.tsx)
+Status workflow:
+- **En attente** → **En cours** (when assigned)
+- **En cours** → **Terminé** (on completion)
+
+**3.4 Critical Incident Notifications**
+
+#### [NEW] [hooks/useCriticalIncidentNotifier.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/hooks/useCriticalIncidentNotifier.ts)
+Custom hook that:
+- Monitors new incidents with severity="Critical"
+- Shows toast notification with sound
+- Displays persistent badge
+- Links directly to incident
+
+**3.5 Incident History**
+
+#### [NEW] [features/incidents/IncidentHistory.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/incidents/IncidentHistory.tsx)
+Table with:
+- All completed incidents
+- Date range filter
+- Severity filter
+- Duration calculation (created → completed)
+- CSV export functionality
+
+---
+
+### Phase 4: Fleet Management (EPIC-FLEET)
+*Estimated Duration: 4-5 days | Story Points: 21*
+
+---
+
+#### Fleet Monitoring & Control
+
+**4.1 Fleet Table**
+
+#### [NEW] [features/fleet/FleetTable.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/fleet/FleetTable.tsx)
+Data table with columns:
+- ID
+- Registration Number
+- Status (with color badge)
+- Equipment Type
+- Crew Size
+- Current Location
+- Actions (Edit, Change Status)
+
+Features:
+- Sortable columns
+- Search by registration
+- Status filters
+- Pagination (if >20 vehicles)
+- CSV export
+
+**4.2 Status Management**
+
+#### [NEW] [features/fleet/StatusChangeDialog.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/fleet/StatusChangeDialog.tsx)
+Modal for changing ambulance status:
+- **Available statuses**: En service, Pause, Maintenance, Hors service
+- Confirmation required
+- Toast notification on success
+- History tracking
+
+**4.3 Vehicle CRUD**
+
+#### [NEW] [features/fleet/VehicleForm.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/fleet/VehicleForm.tsx)
+Form for adding/editing vehicles:
+- Registration number
+- Equipment type (Ambulance, SMUR, VSAV)
+- Crew size
+- Initial position
+- Validation with Zod
+
+**4.4 Fleet Filters**
+
+#### [NEW] [features/fleet/FleetFilters.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/fleet/FleetFilters.tsx)
+Filter panel:
+- Quick filters by status (with count badges)
+- Combined filters support
+- Reset all button
+
+---
+
+### Phase 5: Dashboard & Analytics (EPIC-DASHBOARD)
+*Estimated Duration: 4-5 days | Story Points: 18*
+
+---
+
+#### Real-Time Monitoring & Analytics
+
+**5.1 KPI Cards**
+
+#### [NEW] [features/dashboard/KPICard.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/dashboard/KPICard.tsx)
+Metric display cards:
+- **Available Ambulances** - Count with percentage
+- **Active Incidents** - Count with trend
+- **Average Response Time** - Minutes with color coding
+- **Fleet Occupancy** - Percentage with progress bar
+
+**5.2 Performance Charts**
+
+#### [NEW] [features/dashboard/charts/IncidentsChart.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/dashboard/charts/IncidentsChart.tsx)
+Line chart: Incident volume by hour over last 24h (Recharts).
+
+#### [NEW] [features/dashboard/charts/ResponseTimeChart.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/dashboard/charts/ResponseTimeChart.tsx)
+Bar chart: Average response time by hour.
+
+#### [NEW] [features/dashboard/charts/FleetOccupancyChart.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/dashboard/charts/FleetOccupancyChart.tsx)
+Donut chart: Fleet status distribution (Available, Occupied, Pause, Maintenance).
+
+**5.3 Activity Feed**
+
+#### [NEW] [features/dashboard/ActivityFeed.tsx](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/src/features/dashboard/ActivityFeed.tsx)
+Real-time activity log showing last 20 actions:
+- Incident created
+- Ambulance assigned
+- Status changed
+- Incident completed
+
+With timestamps and icons.
+
+---
+
+### Phase 6: Quality Assurance & Optimization
+*Estimated Duration: 5-6 days | Story Points: 31*
+
+---
+
+#### Testing, Performance, & Deployment
+
+**6.1 Unit Testing**
+
+#### [NEW] [vitest.config.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/vitest.config.ts)
+Vitest configuration with React Testing Library.
+
+#### [NEW] Unit Test Files
+- `__tests__/components/StatusBadge.test.tsx`
+- `__tests__/utils/distance.test.ts`
+- `__tests__/services/ambulanceService.test.ts`
+
+Coverage target: >70%
+
+**6.2 E2E Testing**
+
+#### [NEW] [playwright.config.ts](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/playwright.config.ts)
+Playwright configuration.
+
+#### [NEW] E2E Test Scenarios
+- `tests/e2e/incident-workflow.spec.ts` - Create incident → Assign ambulance
+- `tests/e2e/fleet-management.spec.ts` - Change ambulance status
+- `tests/e2e/navigation.spec.ts` - Page navigation
+- `tests/e2e/filters.spec.ts` - Filter and search functionality
+
+**6.3 Performance Optimization**
+
+Actions:
+- Bundle analysis with `vite-bundle-visualizer`
+- Lazy loading routes with `React.lazy()`
+- Code splitting for features
+- Image optimization (WebP format)
+- Tree shaking (automatic with Vite)
+
+Target: First Contentful Paint <1.5s, Total Bundle <500KB
+
+**6.4 Accessibility (WCAG AA)**
+
+#### [MODIFY] Add ARIA attributes across components
+- Proper labels for screen readers
+- Keyboard navigation (Tab, Enter, Esc)
+- Focus visible indicators
+- Color contrast ratio ≥4.5:1
+- Test with Lighthouse and axe DevTools
+
+**6.5 Docker Deployment**
+
+#### [NEW] [Dockerfile](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/Dockerfile)
+Multi-stage build:
+1. Build stage (node:20-alpine)
+2. Production stage (nginx:alpine)
+
+#### [NEW] [nginx.conf](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/nginx.conf)
+SPA routing configuration.
+
+Commands:
+```bash
+docker build -t resq-app .
+docker run -p 8080:80 resq-app
+```
+
+**6.6 Documentation**
+
+#### [NEW] [README.md](file:///c:/laragon/www/ResQ-une-solution-de-dispatching-d-ambulances/README.md)
+Complete documentation with:
+- Project description
+- Tech stack
+- Prerequisites (Node 18+)
+- Installation steps
+- Available scripts
+- Architecture overview
+- API endpoints reference
+- Screenshots/GIFs
+- Deployment guide
+- License
+
+---
+
+## ✅ Verification Plan
+
+### Automated Tests
+
+1. **Unit Tests** - Run `npm run test`
+   - Verify >70% code coverage
+   - All utility functions tested
+   - Component rendering tests
+
+2. **E2E Tests** - Run `npm run test:e2e`
+   - Complete incident workflow (create → assign → complete)
+   - Fleet status changes
+   - Navigation and filtering
+   - Form validation
+
+3. **Build** - Run `npm run build`
+   - Successful build without errors
+   - Bundle size <500KB
+   - No TypeScript errors
+
+4. **Lint & Format** - Run `npm run lint && npm run format`
+   - No ESLint errors
+   - Code properly formatted
+
+### Manual Verification
+
+1. **Map Functionality**
+   - Ambulances displayed with correct colors
+   - Incidents displayed with pulsing animation
+   - Popups show correct information
+   - Filters work correctly
+   - Map controls responsive
+
+2. **Incident Management**
+   - Create incident with address autocomplete
+   - Geocoding converts address to coordinates
+   - Incident appears on map immediately
+   - Dispatch panel shows available ambulances with distance
+   - Assignment updates both incident and ambulance status
+   - Critical incidents trigger notifications
+
+3. **Fleet Management**
+   - Table displays all ambulances
+   - Filtering by status works
+   - Status change updates map marker color
+   - Add/remove vehicle functionality
+   - Data persists in JSON Server
+
+4. **Dashboard**
+   - KPIs update in real-time
+   - Charts display correct data
+   - Activity feed shows recent actions
+   - Period selection updates charts
+
+5. **Accessibility**
+   - Lighthouse score ≥90
+   - Keyboard navigation works
+   - Screen reader compatibility
+   - Sufficient color contrast
+
+6. **Performance**
+   - First Contentful Paint <1.5s
+   - Smooth map interactions
+   - No memory leaks
+   - Responsive on mobile (if implemented)
+
+7. **Docker Deployment**
+   - Docker build succeeds
+   - Container runs successfully
+   - Application accessible at localhost:8080
+   - All features work in production mode
+
+---
+
+## 📊 Project Timeline Summary
+
+| Phase | Duration | Story Points | Status |
+|-------|----------|--------------|--------|
+| 1. Infrastructure | 5-7 days | 40 | Pending |
+| 2. Mapping | 4-5 days | 19 | Pending |
+| 3. Incidents | 6-7 days | 29 | Pending |
+| 4. Fleet | 4-5 days | 21 | Pending |
+| 5. Dashboard | 4-5 days | 18 | Pending |
+| 6. Quality & Deploy | 5-6 days | 31 | Pending |
+| **TOTAL** | **28-35 days** | **158** | **0% Complete** |
+
+---
+
+## 🚀 Next Steps
+
+1. **Review this plan** and provide feedback
+2. **Decide on Figma mockups** (see User Review Required section)
+3. **Approve to start Phase 1** infrastructure setup
+4. **Prepare operational requirements** (map center coordinates, actual ambulance/incident data structure)
+
+---
+
+## 📝 Notes
+
+- All TypeScript types will follow strict mode
+- Component names use PascalCase
+- File structure follows feature-based organization
+- Git commits will follow conventional commits format
+- Each feature will be developed in a separate branch (optional)

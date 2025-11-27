@@ -1,0 +1,343 @@
+{
+    "ambulances": [
+        {
+            "id": "amb-001",
+            "registration": "AMB-2024-001",
+            "status": "En service",
+            "equipmentType": "SMUR",
+            "crewSize": 4,
+            "position": {
+                "lat": 33.5731,
+                "lng": -7.5898
+            },
+            "direction": 45
+        },
+        {
+            "id": "amb-002",
+            "registration": "AMB-2024-002",
+            "status": "En service",
+            "equipmentType": "Ambulance",
+            "crewSize": 2,
+            "position": {
+                "lat": 33.5821,
+                "lng": -7.6102
+            },
+            "direction": 180
+        },
+        {
+            "id": "amb-003",
+            "registration": "AMB-2024-003",
+            "status": "Pause",
+            "equipmentType": "VSAV",
+            "crewSize": 3,
+            "position": {
+                "lat": 33.5651,
+                "lng": -7.6050
+            },
+            "direction": 270
+        },
+        {
+            "id": "amb-004",
+            "registration": "AMB-2024-004",
+            "status": "En service",
+            "equipmentType": "Ambulance",
+            "crewSize": 2,
+            "position": {
+                "lat": 33.5891,
+                "lng": -7.5750
+            },
+            "direction": 90,
+            "currentIncidentId": "inc-001"
+        },
+        {
+            "id": "amb-005",
+            "registration": "AMB-2024-005",
+            "status": "Maintenance",
+            "equipmentType": "SMUR",
+            "crewSize": 4,
+            "position": {
+                "lat": 33.5700,
+                "lng": -7.5950
+            }
+        },
+        {
+            "id": "amb-006",
+            "registration": "AMB-2024-006",
+            "status": "En service",
+            "equipmentType": "Ambulance",
+            "crewSize": 2,
+            "position": {
+                "lat": 33.5550,
+                "lng": -7.6200
+            },
+            "direction": 135
+        },
+        {
+            "id": "amb-007",
+            "registration": "AMB-2024-007",
+            "status": "En service",
+            "equipmentType": "VSAV",
+            "crewSize": 3,
+            "position": {
+                "lat": 33.5950,
+                "lng": -7.5850
+            },
+            "direction": 0
+        },
+        {
+            "id": "amb-008",
+            "registration": "AMB-2024-008",
+            "status": "Pause",
+            "equipmentType": "Ambulance",
+            "crewSize": 2,
+            "position": {
+                "lat": 33.5600,
+                "lng": -7.5800
+            },
+            "direction": 225
+        },
+        {
+            "id": "amb-009",
+            "registration": "AMB-2024-009",
+            "status": "En service",
+            "equipmentType": "SMUR",
+            "crewSize": 4,
+            "position": {
+                "lat": 33.5780,
+                "lng": -7.6150
+            },
+            "direction": 315,
+            "currentIncidentId": "inc-003"
+        },
+        {
+            "id": "amb-010",
+            "registration": "AMB-2024-010",
+            "status": "Hors service",
+            "equipmentType": "Ambulance",
+            "crewSize": 2,
+            "position": {
+                "lat": 33.5700,
+                "lng": -7.5900
+            }
+        }
+    ],
+    "incidents": [
+        {
+            "id": "inc-001",
+            "address": "123 Boulevard Mohammed V, Casablanca",
+            "patientName": "Ahmed Benali",
+            "severity": "Critical",
+            "description": "Accident de voiture, blessures graves",
+            "status": "En cours",
+            "position": {
+                "lat": 33.5891,
+                "lng": -7.5755
+            },
+            "assignedAmbulanceId": "amb-004",
+            "createdAt": "2025-11-27T10:15:00Z"
+        },
+        {
+            "id": "inc-002",
+            "address": "45 Rue des Acacias, Casablanca",
+            "patientName": "Fatima Zahra",
+            "severity": "Urgent",
+            "description": "Chute dans les escaliers",
+            "status": "En attente",
+            "position": {
+                "lat": 33.5750,
+                "lng": -7.6000
+            },
+            "createdAt": "2025-11-27T10:30:00Z"
+        },
+        {
+            "id": "inc-003",
+            "address": "78 Avenue Hassan II, Casablanca",
+            "patientName": "Mohammed Alami",
+            "severity": "Critical",
+            "description": "Infarctus du myocarde",
+            "status": "En cours",
+            "position": {
+                "lat": 33.5785,
+                "lng": -7.6145
+            },
+            "assignedAmbulanceId": "amb-009",
+            "createdAt": "2025-11-27T09:45:00Z"
+        },
+        {
+            "id": "inc-004",
+            "address": "12 Rue El Hajjaj, Casablanca",
+            "patientName": "Karim Idrissi",
+            "severity": "Normal",
+            "description": "Douleurs abdominales",
+            "status": "En attente",
+            "position": {
+                "lat": 33.5650,
+                "lng": -7.6100
+            },
+            "createdAt": "2025-11-27T10:45:00Z"
+        },
+        {
+            "id": "inc-005",
+            "address": "89 Boulevard Zerktouni, Casablanca",
+            "patientName": "Samira Bennis",
+            "severity": "Urgent",
+            "description": "Fracture du bras",
+            "status": "Terminé",
+            "position": {
+                "lat": 33.5820,
+                "lng": -7.5900
+            },
+            "assignedAmbulanceId": "amb-002",
+            "createdAt": "2025-11-27T08:00:00Z",
+            "completedAt": "2025-11-27T08:45:00Z"
+        },
+        {
+            "id": "inc-006",
+            "address": "34 Rue Pierre Parent, Casablanca",
+            "patientName": "Hassan Tazi",
+            "severity": "Normal",
+            "description": "Malaise général",
+            "status": "Terminé",
+            "position": {
+                "lat": 33.5600,
+                "lng": -7.5950
+            },
+            "assignedAmbulanceId": "amb-006",
+            "createdAt": "2025-11-27T07:30:00Z",
+            "completedAt": "2025-11-27T08:15:00Z"
+        },
+        {
+            "id": "inc-007",
+            "address": "56 Avenue Mers Sultan, Casablanca",
+            "patientName": "Nadia El Amrani",
+            "severity": "Critical",
+            "description": "AVC - Perte de conscience",
+            "status": "Terminé",
+            "position": {
+                "lat": 33.5700,
+                "lng": -7.6050
+            },
+            "assignedAmbulanceId": "amb-001",
+            "createdAt": "2025-11-27T06:00:00Z",
+            "completedAt": "2025-11-27T07:00:00Z"
+        },
+        {
+            "id": "inc-008",
+            "address": "23 Rue Abdelmoumen, Casablanca",
+            "patientName": "Youssef Bennani",
+            "severity": "Urgent",
+            "description": "Difficulté respiratoire",
+            "status": "Terminé",
+            "position": {
+                "lat": 33.5880,
+                "lng": -7.6000
+            },
+            "assignedAmbulanceId": "amb-007",
+            "createdAt": "2025-11-27T09:00:00Z",
+            "completedAt": "2025-11-27T09:40:00Z"
+        },
+        {
+            "id": "inc-009",
+            "address": "67 Boulevard de la Résistance, Casablanca",
+            "patientName": "Laila Fassi",
+            "severity": "Normal",
+            "description": "Nausées et vomissements",
+            "status": "En attente",
+            "position": {
+                "lat": 33.5550,
+                "lng": -7.6180
+            },
+            "createdAt": "2025-11-27T10:50:00Z"
+        },
+        {
+            "id": "inc-010",
+            "address": "91 Rue Tata, Casablanca",
+            "patientName": "Omar Chakir",
+            "severity": "Urgent",
+            "description": "Brûlures au 2ème degré",
+            "status": "Terminé",
+            "position": {
+                "lat": 33.5950,
+                "lng": -7.5870
+            },
+            "assignedAmbulanceId": "amb-003",
+            "createdAt": "2025-11-26T15:00:00Z",
+            "completedAt": "2025-11-26T16:00:00Z"
+        },
+        {
+            "id": "inc-011",
+            "address": "15 Avenue des FAR, Casablanca",
+            "patientName": "Rachid Zerouali",
+            "severity": "Critical",
+            "description": "Traumatisme crânien",
+            "status": "Terminé",
+            "position": {
+                "lat": 33.5780,
+                "lng": -7.5820
+            },
+            "assignedAmbulanceId": "amb-009",
+            "createdAt": "2025-11-26T18:00:00Z",
+            "completedAt": "2025-11-26T19:15:00Z"
+        },
+        {
+            "id": "inc-012",
+            "address": "42 Rue Soumaya, Casablanca",
+            "patientName": "Amal Benjelloun",
+            "severity": "Normal",
+            "description": "Migraine sévère",
+            "status": "Terminé",
+            "position": {
+                "lat": 33.5610,
+                "lng": -7.5880
+            },
+            "assignedAmbulanceId": "amb-006",
+            "createdAt": "2025-11-26T14:30:00Z",
+            "completedAt": "2025-11-26T15:00:00Z"
+        },
+        {
+            "id": "inc-013",
+            "address": "88 Boulevard Rachidi, Casablanca",
+            "patientName": "Mehdi Talbi",
+            "severity": "Urgent",
+            "description": "Crise d'asthme",
+            "status": "Terminé",
+            "position": {
+                "lat": 33.5720,
+                "lng": -7.6120
+            },
+            "assignedAmbulanceId": "amb-002",
+            "createdAt": "2025-11-26T13:00:00Z",
+            "completedAt": "2025-11-26T13:45:00Z"
+        },
+        {
+            "id": "inc-014",
+            "address": "29 Rue Al Khansa, Casablanca",
+            "patientName": "Salma Idrissi",
+            "severity": "Normal",
+            "description": "Douleurs musculaires",
+            "status": "Terminé",
+            "position": {
+                "lat": 33.5840,
+                "lng": -7.5930
+            },
+            "assignedAmbulanceId": "amb-008",
+            "createdAt": "2025-11-26T11:00:00Z",
+            "completedAt": "2025-11-26T11:30:00Z"
+        },
+        {
+            "id": "inc-015",
+            "address": "103 Avenue Lalla Yacout, Casablanca",
+            "patientName": "Khalid Berrada",
+            "severity": "Critical",
+            "description": "Hémorragie importante",
+            "status": "Terminé",
+            "position": {
+                "lat": 33.5920,
+                "lng": -7.5780
+            },
+            "assignedAmbulanceId": "amb-001",
+            "createdAt": "2025-11-26T10:00:00Z",
+            "completedAt": "2025-11-26T11:00:00Z"
+        }
+    ]
+}

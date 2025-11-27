@@ -1,0 +1,350 @@
+Issue Type,Summary,Description,Priority,Labels,Epic Name,Epic Link,Story Points,Components,Rank
+Epic,Configuration Technique & Infrastructure,"Mettre en place l'infrastructure technique, configuration et outils de développement",Highest,"technical,setup,infrastructure",EPIC-INFRA,,,"Infrastructure,DevOps",1
+Task,Initialiser projet Vite + React + TypeScript,"Créer le projet avec la configuration de base
+
+**Actions:**
+- npm create vite@latest . -- --template react-ts
+- Configuration tsconfig.json
+- Configuration vite.config.ts
+- Structure de dossiers (/src/components, /features, /store, /hooks, /utils, /types)
+- Installation dépendances de base",Highest,"technical,setup",,EPIC-INFRA,2,"Infrastructure",2
+Task,Configurer ESLint + Prettier,"Mettre en place les outils de qualité de code
+
+**Actions:**
+- Installation eslint prettier eslint-config-prettier
+- Configuration .eslintrc.json (règles TypeScript, React)
+- Configuration .prettierrc
+- Scripts lint et format dans package.json
+- Pre-commit hooks avec husky (optionnel)
+- Documentation des règles",Medium,"technical,quality,tooling",,EPIC-INFRA,2,"Infrastructure,Quality",3
+Task,Configurer Tailwind CSS + Shadcn/ui,"Mettre en place le système de design
+
+**Actions:**
+- Installation tailwindcss postcss autoprefixer
+- Configuration tailwind.config.js
+- Installation shadcn/ui CLI
+- Ajout des composants de base (Button, Input, Select, Card, Dialog)
+- Configuration du thème (couleurs, fonts)
+- Import des composants dans components/ui",Highest,"technical,ui,design",,EPIC-INFRA,3,"UI,Infrastructure",4
+Task,Créer maquettes Figma,"Designer les interfaces utilisateur
+
+**Actions:**
+- Création compte/projet Figma
+- Maquettes pages principales:
+  - Dashboard
+  - Dispatch Map (avec panel)
+  - Gestion Flotte
+  - Historique Incidents
+- Composants réutilisables
+- Design system (couleurs, typographie, espacements)
+- Version desktop (responsive mobile optionnel)
+- Export et partage du lien",High,"design,figma,ui",,EPIC-INFRA,8,"Design,UI",5
+Task,Configurer Redux Toolkit,"Mettre en place Redux Toolkit pour la gestion d'état
+
+**Actions:**
+- Installation @reduxjs/toolkit react-redux
+- Configuration du store
+- Création des slices (ambulances, incidents, ui)
+- Types TypeScript pour RootState et AppDispatch
+- Provider dans App.tsx",Highest,"technical,redux",,EPIC-INFRA,3,"Infrastructure",6
+Task,Configurer TanStack Query,"Intégrer TanStack Query pour les requêtes API
+
+**Actions:**
+- Installation @tanstack/react-query
+- Configuration QueryClient
+- QueryClientProvider dans App.tsx
+- DevTools React Query
+- Configuration des options par défaut (retry, staleTime)",High,"technical,api",,EPIC-INFRA,2,"Infrastructure",7
+Task,Configurer JSON Server,"Mettre en place l'API mock
+
+**Actions:**
+- Installation json-server
+- Création db.json avec structure complète
+- Script de lancement dans package.json
+- Documentation des endpoints
+- Données de test réalistes (10 ambulances, 15 incidents)",High,"technical,api,mock",,EPIC-INFRA,2,"Infrastructure,Backend",8
+Task,Créer service API avec Axios,"Implémenter la couche de communication API
+
+**Actions:**
+- Installation axios
+- Configuration instance Axios (baseURL, timeout)
+- Intercepteurs pour erreurs
+- Services typés (ambulanceService, incidentService)
+- Gestion des erreurs avec types personnalisés",High,"technical,api",,EPIC-INFRA,3,"Infrastructure,API",9
+Task,Configurer React Hook Form + Zod,"Mettre en place la validation de formulaires
+
+**Actions:**
+- Installation react-hook-form zod @hookform/resolvers
+- Création des schémas Zod (IncidentSchema, AmbulanceSchema)
+- Helper pour intégration avec formulaires
+- Composant FormField réutilisable
+- Gestion des erreurs de validation",High,"technical,forms,validation",,EPIC-INFRA,3,"Forms,Infrastructure",10
+Task,Implémenter système de routing,"Configurer React Router pour la navigation
+
+**Actions:**
+- Installation react-router-dom
+- Configuration des routes (/, /map, /fleet, /incidents)
+- Layout principal avec navigation
+- Navigation active highlight
+- Lazy loading des pages",Medium,"technical,routing",,EPIC-INFRA,2,"Infrastructure,Routing",11
+Task,Créer composants réutilisables UI,"Développer le kit de composants de base
+
+**Actions:**
+- StatusIndicator (pastille colorée)
+- StatusBadge (badge avec texte)
+- Loader (spinner global)
+- Modal (wrapper générique)
+- EmptyState (placeholder liste vide)
+- ErrorBoundary",Medium,"technical,ui,components",,EPIC-INFRA,3,"UI,Components",12
+Task,Implémenter système de notifications,"Créer le système de toasts/notifications
+
+**Actions:**
+- Installation react-hot-toast ou sonner
+- Configuration ToastProvider
+- Types de notifications (success, error, warning, info)
+- Notifications pour actions importantes:
+  - Incident créé
+  - Ambulance assignée
+  - Statut modifié
+  - Erreurs API
+- Position et durée configurables",Medium,"technical,ui,notifications",,EPIC-INFRA,3,"UI,Notifications",13
+Epic,Cartographie Interactive,"Développer le système de cartographie interactive avec visualisation de la flotte, incidents, et outils de navigation",Highest,"frontend,core,map",EPIC-CARTO,,,"Map,Core",14
+Task,Intégrer React-Leaflet,"Configurer la bibliothèque de cartographie
+
+**Actions:**
+- Installation leaflet react-leaflet @types/leaflet
+- Import des CSS Leaflet
+- Configuration de base MapContainer
+- Test d'affichage avec marqueur simple
+- Configuration tuiles OpenStreetMap",Highest,"technical,map",,EPIC-INFRA,3,"Map,Infrastructure",15
+Task,Implémenter marqueurs personnalisés carte,"Créer les composants de marqueurs Leaflet
+
+**Actions:**
+- AmbulanceMarker avec icône SVG personnalisée
+- Rotation selon direction
+- Code couleur selon statut (Disponible: vert, Occupé: rouge, Pause: orange)
+- IncidentMarker avec animation pulsante
+- Code couleur selon gravité (Critique: rouge, Urgent: orange, Normal: bleu)
+- Optimisation performance (clustering si >50 marqueurs)",High,"technical,map,markers",,EPIC-CARTO,5,"Map,Components",16
+Story,Visualiser les ambulances sur la carte,"En tant que régulateur, je veux voir la position de toutes les ambulances sur une carte pour avoir une vue d'ensemble de la flotte disponible.
+
+**Critères d'acceptation:**
+- Affichage de la dernière position connue de chaque ambulance
+- Marqueurs personnalisés avec code couleur selon statut
+- Rotation des icônes selon direction
+- Mise à jour en temps réel des positions",Highest,"frontend,map,ambulances",,EPIC-CARTO,5,"Map,Core",17
+Story,Afficher les incidents sur la carte,"En tant que régulateur, je veux voir les incidents sur la carte avec des marqueurs visuels distincts selon la gravité pour prioriser mes interventions.
+
+**Critères d'acceptation:**
+- Marqueurs d'incidents avec code couleur par gravité
+- Animation pulsante pour incidents critiques
+- Affichage clair de la localisation
+- Distinction visuelle claire entre ambulances et incidents",High,"frontend,map,incidents",,EPIC-CARTO,3,"Map,Incidents",18
+Story,Interactions carte - Popups d'information,"En tant que régulateur, je veux cliquer sur une ambulance ou un incident pour voir ses détails dans un popup.
+
+**Critères d'acceptation:**
+- Popup au clic sur marqueur ambulance (ID, statut, équipage, équipement)
+- Popup au clic sur incident (adresse, patient, gravité, heure)
+- Design cohérent et lisible
+- Fermeture facile du popup",Medium,"frontend,map,ui",,EPIC-CARTO,3,"Map,UI",19
+Story,Outils cartographiques,"En tant que régulateur, je veux disposer d'outils de navigation et filtrage pour faciliter ma visualisation.
+
+**Critères d'acceptation:**
+- Contrôles zoom (+/-)
+- Centrage automatique sur zone d'activité
+- Filtres d'affichage (ambulances par statut, incidents par gravité)
+- Bouton de réinitialisation de la vue",Medium,"frontend,map,tools",,EPIC-CARTO,3,"Map,UI",20
+Epic,Gestion des Incidents,"Implémenter le système complet de gestion des incidents: création, assignation, et suivi",Highest,"frontend,core,incidents",EPIC-INCIDENTS,,,"Incidents,Core",21
+Task,Implémenter formulaire création incident,"Développer le formulaire d'ajout d'incident
+
+**Actions:**
+- Composant IncidentForm avec React Hook Form
+- Schéma validation Zod
+- Champs: adresse (autocomplete), patient, gravité (select), description
+- Géolocalisation avec API Nominatim
+- Gestion erreurs de validation
+- Confirmation création",Highest,"technical,forms,incidents",,EPIC-INCIDENTS,5,"Incidents,Forms",22
+Story,Créer un nouvel incident,"En tant que régulateur, je veux créer un nouvel incident avec une adresse et un niveau de gravité pour déclencher une intervention.
+
+**Critères d'acceptation:**
+- Formulaire avec champs: adresse, nom patient, gravité, description
+- Validation des champs obligatoires (Zod)
+- Géolocalisation automatique de l'adresse
+- Notification visuelle de création réussie
+- Ajout automatique sur la carte",Highest,"frontend,incidents,forms",,EPIC-INCIDENTS,5,"Incidents,Forms",23
+Task,Implémenter panel de dispatch,"Créer le volet latéral de gestion d'incident
+
+**Actions:**
+- DispatchPanel composant rétractable
+- Affichage détails incident sélectionné
+- Liste ambulances disponibles avec distance/ETA
+- Calcul distance haversine
+- Interface d'assignation
+- Validation et confirmation",High,"technical,dispatch,ui",,EPIC-INCIDENTS,5,"Incidents,Dispatch,UI",24
+Story,Assigner ambulance à incident,"En tant que régulateur, je veux assigner l'ambulance la plus proche à un incident en attente pour optimiser le temps de réponse.
+
+**Critères d'acceptation:**
+- Interface de sélection d'ambulance disponible
+- Calcul et affichage de la distance/ETA pour chaque ambulance
+- Suggestion automatique de la meilleure ambulance
+- Confirmation de l'assignation
+- Mise à jour des statuts (incident: en cours, ambulance: occupée)",Highest,"frontend,incidents,dispatch",,EPIC-INCIDENTS,8,"Incidents,Dispatch",25
+Story,Suivre et mettre à jour statuts incidents,"En tant que régulateur, je veux suivre l'évolution des incidents et mettre à jour leurs statuts.
+
+**Critères d'acceptation:**
+- Affichage du statut actuel (En attente, En cours, Terminé)
+- Interface de changement de statut
+- Historique des changements de statut
+- Filtrage par statut
+- Notifications de changement de statut",High,"frontend,incidents,monitoring",,EPIC-INCIDENTS,5,"Incidents,Monitoring",26
+Story,Notification incidents critiques,"En tant que régulateur, je veux recevoir une notification visuelle lorsqu'un incident critique est créé pour réagir rapidement.
+
+**Critères d'acceptation:**
+- Toast/notification visuelle pour incidents critiques
+- Son d'alerte (activable/désactivable)
+- Badge de notification persistant
+- Accès direct à l'incident depuis la notification",High,"frontend,incidents,notifications",,EPIC-INCIDENTS,3,"Incidents,Notifications",27
+Story,Visualiser historique incidents,"En tant que régulateur, je veux visualiser l'historique des incidents terminés pour analyser la performance.
+
+**Critères d'acceptation:**
+- Liste complète des incidents terminés
+- Filtres par date et gravité
+- Détails complets de chaque intervention
+- Durée totale d'intervention
+- Export possible (CSV/PDF)",Medium,"frontend,incidents,history",,EPIC-INCIDENTS,5,"Incidents,Analytics",28
+Epic,Gestion de Flotte,"Développer l'interface de gestion de la flotte d'ambulances",High,"frontend,fleet",EPIC-FLEET,,,"Fleet Management",29
+Task,Implémenter tableau de flotte,"Créer la table de gestion des véhicules
+
+**Actions:**
+- AmbulanceTable avec TanStack Table ou Shadcn Table
+- Colonnes triables
+- Recherche/filtrage
+- Actions inline (changer statut, modifier)
+- Pagination si >20 véhicules
+- Export CSV",Medium,"technical,fleet,table",,EPIC-FLEET,5,"Fleet Management,UI",30
+Story,Liste et gestion de la flotte,"En tant que chef de parc, je veux voir l'état de la flotte (maintenance, pannes) pour gérer la disponibilité des véhicules.
+
+**Critères d'acceptation:**
+- Tableau triable de tous les véhicules
+- Colonnes: ID, Immatriculation, Statut, Équipement, Équipage
+- Badges colorés pour statuts
+- Tri et recherche
+- Actions rapides (changer statut)",High,"frontend,fleet,management",,EPIC-FLEET,5,"Fleet Management",31
+Story,Filtrer ambulances par statut,"En tant que régulateur, je veux filtrer les ambulances par statut (Disponible, Occupé) pour identifier rapidement les ressources libres.
+
+**Critères d'acceptation:**
+- Filtres rapides par statut
+- Compteur par statut
+- Application instantanée du filtre
+- Combinaison de plusieurs filtres possible
+- Réinitialisation facile",High,"frontend,fleet,filters",,EPIC-FLEET,3,"Fleet Management,Filters",32
+Story,Modifier statut ambulance manuellement,"En tant que régulateur, je veux pouvoir modifier le statut d'une ambulance manuellement si nécessaire (ex: pause déjeuner).
+
+**Critères d'acceptation:**
+- Interface de changement de statut
+- Statuts possibles: En service, Pause, Maintenance, Hors service
+- Confirmation avant changement
+- Notification de changement
+- Historique des modifications",Medium,"frontend,fleet,status",,EPIC-FLEET,3,"Fleet Management",33
+Story,Ajouter/Retirer véhicule de la flotte,"En tant que chef de parc, je veux ajouter ou retirer un véhicule de la flotte active.
+
+**Critères d'acceptation:**
+- Formulaire d'ajout véhicule (immatriculation, équipement, type)
+- Validation des données (Zod)
+- Confirmation avant suppression
+- Archivage plutôt que suppression définitive
+- Notification de succès",Medium,"frontend,fleet,crud",,EPIC-FLEET,5,"Fleet Management",34
+Epic,Dashboard & Monitoring,"Créer le tableau de bord avec KPIs, graphiques et flux d'activité",High,"frontend,dashboard,analytics",EPIC-DASHBOARD,,,"Dashboard,Analytics",35
+Task,Implémenter graphiques dashboard,"Créer les visualisations de données
+
+**Actions:**
+- Installation recharts
+- IncidentsChart (ligne: volume par heure)
+- ResponseTimeChart (barre: temps réponse moyen)
+- FleetOccupancyChart (donut: répartition statuts)
+- Configuration responsive
+- Thème cohérent",Medium,"technical,dashboard,charts",,EPIC-DASHBOARD,5,"Dashboard,Analytics,UI",36
+Story,Dashboard - KPIs en temps réel,"En tant que régulateur, je veux voir les indicateurs clés en temps réel sur le dashboard.
+
+**Critères d'acceptation:**
+- Nombre d'ambulances disponibles
+- Nombre d'incidents en cours
+- Temps de réponse moyen
+- Taux d'occupation de la flotte
+- Mise à jour automatique des KPIs",High,"frontend,dashboard,kpi",,EPIC-DASHBOARD,5,"Dashboard,Analytics",37
+Story,Graphiques de performance,"En tant que régulateur, je veux visualiser graphiquement la charge de travail et les performances.
+
+**Critères d'acceptation:**
+- Graphique volume incidents par heure (Recharts)
+- Graphique temps de réponse moyen
+- Graphique taux d'occupation
+- Période sélectionnable (jour, semaine, mois)
+- Design clair et lisible",Medium,"frontend,dashboard,charts",,EPIC-DASHBOARD,5,"Dashboard,Analytics",38
+Story,Flux d'activité récent,"En tant que régulateur, je veux voir l'historique récent des actions pour suivre l'activité du système.
+
+**Critères d'acceptation:**
+- Liste déroulante des 20 dernières actions
+- Types d'actions: création incident, assignation, changement statut
+- Horodatage précis
+- Mise à jour en temps réel
+- Design compact et lisible",Medium,"frontend,dashboard,activity",,EPIC-DASHBOARD,3,"Dashboard,Activity",39
+Task,Implémenter tests unitaires,"Créer les tests pour composants et fonctions
+
+**Actions:**
+- Installation vitest @testing-library/react @testing-library/jest-dom
+- Configuration vitest.config.ts
+- Tests composants UI (Button, StatusBadge, etc.)
+- Tests services API (mocks)
+- Tests utilitaires (calcul distance, formatage)
+- Objectif: >70% couverture",High,"technical,testing,quality",,EPIC-INFRA,8,"Testing,Quality",40
+Task,Implémenter tests E2E,"Créer les tests end-to-end
+
+**Actions:**
+- Installation playwright ou cypress
+- Configuration E2E
+- Scénarios critiques:
+  - Création incident et assignation ambulance
+  - Changement statut ambulance
+  - Navigation entre pages
+  - Filtrage et recherche
+- Documentation des tests",High,"technical,testing,e2e,quality",,EPIC-INFRA,8,"Testing,Quality",41
+Task,Optimiser performance bundle,"Optimiser la taille et vitesse de chargement
+
+**Actions:**
+- Analyse bundle avec vite-bundle-visualizer
+- Lazy loading des routes
+- Code splitting (React.lazy + Suspense)
+- Optimisation images (format WebP, lazy loading)
+- Tree shaking
+- Compression gzip/brotli (nginx)
+- Objectif: First Contentful Paint < 1.5s, Bundle < 500KB",Medium,"technical,performance,optimization",,EPIC-INFRA,5,"Performance,Infrastructure",42
+Task,Implémenter accessibilité (WCAG),"Assurer l'accessibilité de l'application
+
+**Actions:**
+- Attributs ARIA sur éléments interactifs
+- Navigation clavier (tab, enter, esc)
+- Labels descriptifs pour screen readers
+- Contrastes couleurs suffisants (WCAG AA)
+- Focus visible
+- Tests avec Lighthouse/axe DevTools",Medium,"technical,accessibility,ui",,EPIC-INFRA,5,"Accessibility,Quality,UI",43
+Task,Créer Dockerfile,"Containeriser l'application
+
+**Actions:**
+- Création Dockerfile multi-stage (build + serve)
+- Image node:alpine pour build
+- Image nginx:alpine pour production
+- Configuration nginx.conf (SPA routing)
+- .dockerignore
+- Documentation commandes Docker (build, run)",Medium,"technical,docker,devops",,EPIC-INFRA,3,"DevOps,Infrastructure",44
+Task,Créer README complet,"Documentation du projet
+
+**Actions:**
+- Description du projet
+- Technologies utilisées
+- Prérequis
+- Installation (npm install, json-server)
+- Scripts disponibles (dev, build, test, lint)
+- Architecture (dossiers, flux de données)
+- API endpoints (json-server)
+- Captures d'écran
+- Auteur et licence",Medium,"documentation",,EPIC-INFRA,2,"Documentation",45
