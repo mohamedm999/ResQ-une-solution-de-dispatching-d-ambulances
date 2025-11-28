@@ -1,18 +1,12 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from '@/components/Layout'
+import MapView from '@/features/map/MapView'
 
 // Placeholder pages - will be implemented in later phases
 const DashboardPage = () => (
     <div className="p-8">
         <h2 className="text-2xl font-bold">Dashboard</h2>
         <p className="text-muted-foreground mt-2">Coming soon in Phase 5...</p>
-    </div>
-)
-
-const MapPage = () => (
-    <div className="p-8">
-        <h2 className="text-2xl font-bold">Carte Interactive</h2>
-        <p className="text-muted-foreground mt-2">Coming soon in Phase 2...</p>
     </div>
 )
 
@@ -35,7 +29,7 @@ export function AppRoutes() {
         <Routes>
             <Route path="/" element={<Layout />}>
                 <Route index element={<DashboardPage />} />
-                <Route path="map" element={<MapPage />} />
+                <Route path="map" element={<div className="h-[calc(100vh-73px)]"><MapView /></div>} />
                 <Route path="fleet" element={<FleetPage />} />
                 <Route path="incidents" element={<IncidentsPage />} />
             </Route>

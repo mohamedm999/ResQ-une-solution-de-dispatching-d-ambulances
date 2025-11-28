@@ -7,25 +7,7 @@ interface StatusBadgeProps {
 }
 
 export function StatusBadge({ status, className }: StatusBadgeProps) {
-    const getVariant = (status: string) => {
-        switch (status.toLowerCase()) {
-            case 'en service':
-            case 'normal':
-            case 'terminé':
-                return 'default' // Primary color (usually blue/black) -> we might want custom colors
-            case 'en cours':
-            case 'critical':
-                return 'destructive'
-            case 'urgent':
-            case 'pause':
-                return 'secondary' // Usually gray/muted
-            case 'maintenance':
-            case 'hors service':
-                return 'outline'
-            default:
-                return 'default'
-        }
-    }
+
 
     // Custom styling based on status for more specific colors than Shadcn variants
     const getCustomStyle = (status: string) => {
